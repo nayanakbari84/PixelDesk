@@ -39,7 +39,7 @@ export default function App() {
   const activeTool = toolMatch ? getToolBySlug(toolMatch[1]) : null;
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-stone-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="relative flex min-h-screen flex-col bg-slate-100/85 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       {/* Full-Page Animated Blurred Background (stronger at top, subtle at bottom) */}
       <div
         aria-hidden="true"
@@ -53,6 +53,10 @@ export default function App() {
         {/* Subtle Bottom Ambient Blobs */}
         <div className="animate-ambient-reverse absolute -bottom-28 left-[12%] h-64 w-64 rounded-full bg-indigo-300/15 blur-3xl sm:h-80 sm:w-80 dark:bg-indigo-500/10" />
         <div className="animate-ambient absolute -bottom-24 right-[15%] h-60 w-60 rounded-full bg-blue-300/15 blur-3xl sm:h-72 sm:w-72 dark:bg-blue-500/10" />
+
+        {/* Uneven Optical Graph-Paper Grid */}
+        <div className="bg-graph-soft absolute inset-0" />
+        <div className="bg-graph-crisp absolute inset-0" />
       </div>
 
       <Navbar
@@ -62,7 +66,7 @@ export default function App() {
         onToggleTheme={toggleTheme}
       />
 
-      <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
+      <main className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 px-4 pb-10 pt-20 sm:px-6 sm:pb-12 sm:pt-24 lg:px-8 lg:pt-24">
         {toolMatch ? (
           <ToolPage tool={activeTool} onNavigate={navigate} />
         ) : (
